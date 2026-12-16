@@ -9,8 +9,8 @@ services:
       # Sem a variável, o porteiro responde com encaminhamento simulado e honesto.
       CORTEX_WEBHOOK_URL: "${CORTEX_WEBHOOK_URL:-}"
       CORTEX_WEBHOOK_TOKEN: "${CORTEX_WEBHOOK_TOKEN:-}"
-    expose:
-      - "8787"
+    ports:
+      - "8788:8787"
     networks:
       - doctor-net
 
