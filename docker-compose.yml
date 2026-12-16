@@ -1,0 +1,19 @@
+services:
+  doctor-site:
+    build: .
+    container_name: doctor-site
+    restart: unless-stopped
+    environment:
+      ELUL_PORT: "8787"
+      # Defina na stack do Portainer para ligar o Córtex Mestre (n8n).
+      # Sem a variável, o porteiro responde com encaminhamento simulado e honesto.
+      CORTEX_WEBHOOK_URL: "${CORTEX_WEBHOOK_URL:-}"
+      CORTEX_WEBHOOK_TOKEN: "${CORTEX_WEBHOOK_TOKEN:-}"
+    expose:
+      - "8787"
+    networks:
+      - doctor-net
+
+networks:
+  doctor-net:
+    driver: bridge
