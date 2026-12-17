@@ -258,6 +258,10 @@ class Handler(BaseHTTPRequestHandler):
         if result["route"] == "cortex" and WEBHOOK_URL:
             cortex_payload = {
                 "source": "doctor-technology-site",
+                "canal_origem": "site",
+                "tenant_id": "doctor_tech",
+                "chatInput": message,
+                "sessionId": str(payload.get("session_id") or "site-anonimo"),
                 "message": message,
                 "caption": message,
                 "message_type": (attachment or {}).get("message_type", "text"),
