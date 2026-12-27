@@ -1,7 +1,7 @@
 FROM python:3.12-alpine
 
 WORKDIR /app
-COPY server.py index.html /app/
+COPY server.py index.html llms.txt /app/
 
 ENV ELUL_PORT=8787
 EXPOSE 8787
