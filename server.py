@@ -202,6 +202,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path in ("/", "/index.html"):
             self._send(200, (ROOT / "index.html").read_bytes(), "text/html; charset=utf-8")
+        elif self.path == "/llms.txt":
+            self._send(200, (ROOT / "llms.txt").read_bytes(), "text/plain; charset=utf-8")
         elif self.path == "/health":
             self._send(200, json.dumps(
                 {"ok": True, "service": "elul-gateway", "cortex": bool(WEBHOOK_URL)}))
